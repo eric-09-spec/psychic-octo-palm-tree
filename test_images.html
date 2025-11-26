@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片显示测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .image-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .image-item img {
+            max-width: 100%;
+            max-height: 200px;
+            margin-bottom: 10px;
+        }
+        .image-name {
+            font-weight: bold;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>景探项目 - 图片显示测试</h1>
+        <div class="image-grid">
+            <!-- 景点图片 -->
+            <div class="image-item">
+                <img src="assets/images/yueyanglou.svg" alt="岳阳楼">
+                <div class="image-name">岳阳楼 (yueyanglou.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/yuelushuyuan.svg" alt="岳麓书院">
+                <div class="image-name">岳麓书院 (yuelushuyuan.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/fenghuang.svg" alt="凤凰古城">
+                <div class="image-name">凤凰古城 (fenghuang.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/taohuayuan.svg" alt="桃花源">
+                <div class="image-name">桃花源 (taohuayuan.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/juzizhou.svg" alt="橘子洲">
+                <div class="image-name">橘子洲 (juzizhou.svg)</div>
+            </div>
+            
+            <!-- 地图 -->
+            <div class="image-item">
+                <img src="assets/images/hunan-map.svg" alt="湖南省地图">
+                <div class="image-name">湖南省地图 (hunan-map.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/hunan-topographic-map.svg" alt="湖南省地形图">
+                <div class="image-name">湖南省地形图 (hunan-topographic-map.svg)</div>
+            </div>
+            
+            <!-- 用户头像 -->
+            <div class="image-item">
+                <img src="assets/images/avatar.svg" alt="用户头像">
+                <div class="image-name">用户头像 (avatar.svg)</div>
+            </div>
+            
+            <!-- 文创产品 -->
+            <div class="image-item">
+                <img src="assets/images/bookmark.svg" alt="橘子洲纪念书签">
+                <div class="image-name">橘子洲纪念书签 (bookmark.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/scroll.svg" alt="岳阳楼记手卷">
+                <div class="image-name">岳阳楼记手卷 (scroll.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/notebook.svg" alt="岳麓书院笔记本">
+                <div class="image-name">岳麓书院笔记本 (notebook.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/silver-pendant.svg" alt="凤凰古城苗银吊坠">
+                <div class="image-name">凤凰古城苗银吊坠 (silver-pendant.svg)</div>
+            </div>
+            <div class="image-item">
+                <img src="assets/images/tea-box.svg" alt="桃花源主题茶叶礼盒">
+                <div class="image-name">桃花源主题茶叶礼盒 (tea-box.svg)</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

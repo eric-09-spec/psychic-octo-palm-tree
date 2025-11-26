@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>潇湘胜览 - 交互式地图</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        /* 基础样式 - 与原网页保持一致 */
+        :root {
+            --primary-white: #F8F4E3; /* 月白 - 主背景色 */
+            --secondary-white: #F5F5F5; /* 素白 - 次要背景色 */
+            --tertiary-white: #F5F2E9; /* 象牙白 - 卡片背景 */
+            --accent-red: #9D2933; /* 朱砂红 - 强调色 */
+            --accent-green: #2F4858; /* 青碧 - 辅助强调色 */
+            --accent-blue: #81A1C1; /* 青蓝 - 装饰色 */
+            --gold: #D4AF37; /* 赤金黄 - 点缀色 */
+            --text-dark: #333333; /* 墨黑 - 主要文字 */
+            --text-light: #666666; /* 淡墨 - 次要文字 */
+            --border-color: #E0E0E0; /* 边框色 */
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --font-family: 'SimSun', 'STSong', serif;
+            --font-family-sans: 'Microsoft YaHei', 'STHeiti', sans-serif;
+        }
+        
+        /* 背景纹理 - 与原网页保持一致 */
+        body {
+            background-color: var(--primary-white);
+            color: var(--text-dark);
+            font-family: var(--font-family-sans);
+            line-height: 1.6;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23e0e0e0' fill-opacity='0.3' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        /* 标题样式 - 与原网页保持一致 */
+        .section-title {
+            font-size: 36px;
+            color: var(--accent-green);
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: var(--font-family);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::before {
+            content: '「';
+            color: var(--accent-red);
+            font-size: 48px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-120px);
+            top: -10px;
+            opacity: 0.3;
+        }
+        
+        .section-title::after {
+            content: '」';
+            color: var(--accent-red);
+            font-size: 48px;
+            position: absolute;
+            right: 50%;
+            transform: translateX(120px);
+            bottom: -30px;
+            opacity: 0.3;
+        }
+        
+        /* 地图容器样式 */
+        .map-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        #hunanMap {
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 景点详情弹窗样式 - 与原网页保持一致 */
+        .custom-tooltip {
+            background-color: white !important;
+            border-radius: 8px !important;
+            padding: 0 !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+            border: none !important;
+        }
+        
+        .tooltip-content {
+            padding: 20px;
+            max-width: 500px;
+        }
+        
+        .tooltip-title {
+            font-size: 24px;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+            font-family: var(--font-family);
+        }
+        
+        .tooltip-content-inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .tooltip-image {
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+        }
+        
+        .tooltip-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tooltip-info {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .tooltip-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 14px;
+        }
+        
+        .tooltip-price {
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: var(--secondary-white);
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price-label {
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+        
+        .price-value {
+            font-size: 20px;
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+        
+        /* 预约按钮样式 - 与原网页保持一致 */
+        .btn-primary {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: var(--font-family);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #851e26;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(157, 41, 51, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="map-container">
+        <h2 class="section-title">潇湘胜览</h2>
+        <div id="hunanMap"></div>
+    </div>
+
+    <script>
+        // 初始化ECharts实例
+        const mapChart = echarts.init(document.getElementById('hunanMap'));
+        
+        // 景点数据 - 使用稳定可访问的图片资源
+        const attractions = [
+            {
+                id: 1,
+                name: '橘子洲',
+                value: [112.57, 28.10], // 精确经纬度
+                image: 'https://picsum.photos/id/1039/800/500', // 湘江风光图
+                fallbackImage: 'https://picsum.photos/id/1018/800/500', // 备用风景图
+                description: '橘子洲位于湖南省长沙市岳麓区的湘江中心，是湘江下游众多冲积沙洲之一，也是世界上最大的内陆洲。橘子洲有毛泽东青年艺术雕塑、橘洲公园等景点。',
+                ticketPrice: 28
+            },
+            {
+                id: 2,
+                name: '岳阳楼',
+                value: [113.09, 29.38], // 精确经纬度
+                image: 'https://picsum.photos/id/177/800/500', // 楼阁风光图
+                fallbackImage: 'https://picsum.photos/id/164/800/500', // 备用风景图
+                description: '岳阳楼位于湖南省岳阳市岳阳楼区洞庭北路，是江南三大名楼之一。始建于东汉建安二十年，因范仲淹的《岳阳楼记》而闻名于世。',
+                ticketPrice: 30
+            },
+            {
+                id: 3,
+                name: '岳麓书院',
+                value: [112.94, 28.18], // 精确经纬度
+                image: 'https://picsum.photos/id/437/800/500', // 古建筑庭院图
+                fallbackImage: 'https://picsum.photos/id/276/800/500', // 备用风景图
+                description: '岳麓书院位于湖南省长沙市岳麓区岳麓山脚下，是中国历史上著名的四大书院之一，始建于北宋开宝九年(公元976年)。',
+                ticketPrice: 25
+            },
+            {
+                id: 4,
+                name: '凤凰古城',
+                value: [109.60, 27.95], // 精确经纬度
+                image: 'https://picsum.photos/id/240/800/500', // 古城风光图
+                fallbackImage: 'https://picsum.photos/id/119/800/500', // 备用风景图
+                description: '凤凰古城位于湖南省湘西土家族苗族自治州凤凰县，始建于明代嘉靖三十五年(1556年)，是中国历史文化名城，被誉为"中国最美丽的小城"。',
+                ticketPrice: 29
+            },
+            {
+                id: 5,
+                name: '桃花源景区',
+                value: [111.47, 28.83], // 精确经纬度
+                image: 'https://picsum.photos/id/143/800/500', // 桃花田园图
+                fallbackImage: 'https://picsum.photos/id/106/800/500', // 备用风景图
+                description: '桃花源景区位于湖南省常德市桃源县，是国家AAAAA级旅游景区，以陶渊明《桃花源记》而闻名，被誉为"人间仙境"。',
+                ticketPrice: 27
+            }
+        ];
+        
+        // 加载GeoJSON数据
+        fetch('data/hunan.json')
+            .then(response => response.json())
+            .then(geoJSON => {
+                // 注册GeoJSON
+                echarts.registerMap('hunan', geoJSON);
+                
+                // 设置地图配置
+                const option = {
+                    backgroundColor: '#F8F4E3',
+                    tooltip: {
+                        trigger: 'item',
+                        show: false, // 禁用默认tooltip
+                    },
+                    geo: {
+                        map: 'hunan',
+                        roam: true,
+                        scaleLimit: {
+                            min: 1,
+                            max: 3
+                        },
+                        zoom: 1.5,
+                        label: {
+                            show: false
+                        },
+                        itemStyle: {
+                            areaColor: '#E0F7FA', // 淡青色填充
+                            borderColor: '#2E7D32', // 深绿色边界
+                            borderWidth: 1.2
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                areaColor: '#B2EBF2'
+                            }
+                        }
+                    },
+                    series: [
+                        {
+                            type: 'scatter',
+                            coordinateSystem: 'geo',
+                            data: attractions.map(item => ({
+                                name: item.name,
+                                value: item.value,
+                                itemStyle: {
+                                    color: '#9D2933', // 红色景点标记
+                                    borderColor: '#FFFFFF',
+                                    borderWidth: 2
+                                }
+                            })),
+                            symbolSize: 12,
+                            emphasis: {
+                                symbolSize: 16,
+                                itemStyle: {
+                                    shadowBlur: 10,
+                                    shadowColor: 'rgba(0, 0, 0, 0.3)'
+                                }
+                            }
+                        }
+                    ]
+                };
+                
+                // 设置配置项
+                mapChart.setOption(option);
+                
+                // 添加点击事件处理
+                mapChart.on('click', function(params) {
+                    // 查找被点击的景点
+                    const clickedAttraction = attractions.find(attr => attr.name === params.name);
+                    if (clickedAttraction) {
+                        // 创建自定义弹窗
+                        createCustomTooltip(clickedAttraction, params.event.event.layerX, params.event.event.layerY);
+                    }
+                });
+                
+                // 窗口大小变化时，重新调整图表大小
+                window.addEventListener('resize', function() {
+                    mapChart.resize();
+                });
+            })
+            .catch(error => {
+                console.error('加载GeoJSON数据失败:', error);
+                // 显示错误信息
+                document.getElementById('hunanMap').innerHTML = '<div style="text-align: center; padding: 50px; color: #9D2933;">地图数据加载失败</div>';
+            });
+        
+        // 创建自定义弹窗函数
+        function createCustomTooltip(attraction, x, y) {
+            // 移除已存在的弹窗
+            const existingTooltip = document.querySelector('.custom-tooltip');
+            if (existingTooltip) {
+                existingTooltip.remove();
+            }
+            
+            // 创建弹窗元素
+            const tooltip = document.createElement('div');
+            tooltip.className = 'custom-tooltip';
+            tooltip.style.position = 'absolute';
+            tooltip.style.left = (x + 20) + 'px';
+            tooltip.style.top = (y - 20) + 'px';
+            tooltip.style.zIndex = '1000';
+            
+            // 设置弹窗内容
+            tooltip.innerHTML = `
+                <div class="tooltip-content">
+                    <h3 class="tooltip-title">${attraction.name}</h3>
+                    <div class="tooltip-content-inner">
+                        <div class="tooltip-image">
+                            <img src="${attraction.image}" alt="${attraction.name}">
+                        </div>
+                        <div class="tooltip-info">
+                            <p class="tooltip-description">${attraction.description}</p>
+                            <div class="tooltip-price">
+                                <span class="price-label">门票价格：</span>
+                                <span class="price-value">¥${attraction.ticketPrice}</span>
+                            </div>
+                            <button class="btn-primary" onclick="showBookingForm('${attraction.name}')">预约购票</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 添加图片加载失败处理
+            const img = tooltip.querySelector('img');
+            img.onerror = function() {
+                console.log(`图片加载失败，使用备用图片: ${attraction.name}`);
+                this.src = attraction.fallbackImage || `https://picsum.photos/id/${attraction.id + 10}/800/500`;
+            };
+            
+            // 添加到地图容器
+            document.getElementById('hunanMap').appendChild(tooltip);
+            
+            // 点击其他地方关闭弹窗
+            document.addEventListener('click', function closeTooltip(e) {
+                if (!tooltip.contains(e.target) && !mapChart.getDom().contains(e.target)) {
+                    tooltip.remove();
+                    document.removeEventListener('click', closeTooltip);
+                }
+            });
+        }
+        
+        // 预约购票函数（与原网页功能对应）
+        window.showBookingForm = function(scenicName) {
+            alert(`预约购票：${scenicName}\n在实际应用中，这里会打开预约表单弹窗`);
+            // 实际应用中，这里可以调用原网页中的预约购票功能
+        };
+    </script>
+</body>
+</html>

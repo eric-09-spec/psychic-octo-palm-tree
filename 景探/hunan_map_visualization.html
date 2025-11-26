@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖南景点分布地图</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        h1 {
+            color: #2E7D32;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .map-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .map-container img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+        }
+        .description {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        .description h2 {
+            color: #1976D2;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        .spot-list {
+            list-style: none;
+            padding: 0;
+        }
+        .spot-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .spot-list li:last-child {
+            border-bottom: none;
+        }
+        .spot-name {
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        .spot-coord {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>湖南景点分布地图</h1>
+        
+        <div class="map-container">
+            <img src="hunan_tourism_map.png" alt="湖南景点分布地图">
+        </div>
+        
+        <div class="description">
+            <h2>景点信息</h2>
+            <p>本地图展示了湖南省内的五个主要旅游景点，包括桃花源景区、凤凰古城、岳麓书院、橘子洲和岳阳楼。地图采用了淡青色填充和深绿色边界，景点用红色圆形标记清晰标注，并显示景点名称。</p>
+            
+            <h3>景点详细信息：</h3>
+            <ul class="spot-list">
+                <li><span class="spot-name">桃花源景区</span> - <span class="spot-coord">经纬度：28.83, 111.47</span></li>
+                <li><span class="spot-name">凤凰古城</span> - <span class="spot-coord">经纬度：27.95, 109.60</span></li>
+                <li><span class="spot-name">岳麓书院</span> - <span class="spot-coord">经纬度：28.18, 112.94</span></li>
+                <li><span class="spot-name">橘子洲</span> - <span class="spot-coord">经纬度：28.10, 112.57</span></li>
+                <li><span class="spot-name">岳阳楼</span> - <span class="spot-coord">经纬度：29.38, 113.09</span></li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 湖南旅游地图可视化</p>
+        </div>
+    </div>
+</body>
+</html>

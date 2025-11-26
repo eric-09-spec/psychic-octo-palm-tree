@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <!-- 背景 -->
+  <rect width="400" height="300" fill="#f8edeb"/>
+  
+  <!-- 文化笔记本 -->
+  <rect x="100" y="80" width="200" height="180" fill="#f9f7f3" stroke="#000000" stroke-width="2"/>
+  
+  <!-- 封面装饰 -->
+  <path d="M120,100 Q200,80 280,100" stroke="#c81d25" stroke-width="3" fill="none"/>
+  <path d="M120,120 Q200,100 280,120" stroke="#c81d25" stroke-width="3" fill="none"/>
+  <path d="M120,140 Q200,120 280,140" stroke="#c81d25" stroke-width="3" fill="none"/>
+  
+  <!-- 书名 -->
+  <text x="200" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#000000">潇湘记忆</text>
+  
+  <!-- 标签 -->
+  <path d="M280,90 L300,80 L300,100 Z" fill="#ff9b54"/>
+  
+  <!-- 标题文字 -->
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">景区文创笔记本</text>
+</svg>

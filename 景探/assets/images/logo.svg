@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="150" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- 圆形背景 -->
+  <circle cx="75" cy="75" r="70" fill="none" stroke="#8B4513" stroke-width="2"/>
+  
+  <!-- 墨迹 -->
+  <path d="M110,40 C120,25 140,20 155,30 C170,40 180,60 170,75 C160,90 140,100 125,90 C110,80 100,60 110,40" 
+        fill="#8B4513" opacity="0.8"/>
+  
+  <!-- 帽子 -->
+  <path d="M100,35 C100,20 115,15 130,15 C145,15 160,20 160,35 L165,45 L95,45 Z" 
+        fill="#8B4513"/>
+  <path d="M105,45 L155,45 L150,50 L110,50 Z" 
+        fill="#D2B48C"/>
+  
+  <!-- 卷轴 -->
+  <rect x="25" y="60" width="100" height="50" fill="#D2B48C" rx="5"/>
+  <path d="M25,60 C25,50 30,45 35,45 C40,45 45,50 45,60 L45,110 C45,120 40,125 35,125 C30,125 25,120 25,110 Z" 
+        fill="#8B4513"/>
+  
+  <!-- 卷轴线条 -->
+  <line x1="45" y1="80" x2="115" y2="80" stroke="#8B4513" stroke-width="2"/>
+  <line x1="45" y1="90" x2="115" y2="90" stroke="#8B4513" stroke-width="2"/>
+  <line x1="45" y1="100" x2="115" y2="100" stroke="#8B4513" stroke-width="2"/>
+  
+  <!-- 塔 -->
+  <rect x="65" y="75" width="20" height="35" fill="#8B4513"/>
+  <polygon points="60,75 75,65 90,75" fill="#8B4513"/>
+  <polygon points="60,65 75,55 90,65" fill="#8B4513"/>
+  <polygon points="60,55 75,45 90,55" fill="#8B4513"/>
+  
+  <!-- 山 -->
+  <path d="M35,110 C35,100 45,95 55,100 C65,105 70,95 80,100 C90,105 95,95 105,100 L105,110 Z" 
+        fill="#8B4513"/>
+  <path d="M55,110 C55,105 60,100 65,105 C70,110 75,100 80,105 C85,110 90,100 95,105 L95,110 Z" 
+        fill="#8B4513" opacity="0.7"/>
+  
+  <!-- 水波纹 -->
+  <path d="M25,110 C30,115 40,115 45,110 C50,105 60,105 65,110 C70,115 80,115 85,110 C90,105 100,105 105,110 C110,115 120,115 125,110" 
+        fill="none" stroke="#8B4513" stroke-width="1"/>
+  <path d="M25,115 C35,120 45,120 55,115 C65,110 75,110 85,115 C95,120 105,120 115,115" 
+        fill="none" stroke="#8B4513" stroke-width="1"/>
+  
+  <!-- 中文文字：景中戏局 -->
+  <text x="200" y="70" font-family="SimSun, serif" font-size="48" fill="#8B4513" font-weight="bold" text-anchor="middle">景中戏局</text>
+  
+  <!-- 英文文字：SCENE IN THE GAME -->
+  <text x="200" y="105" font-family="Arial, sans-serif" font-size="18" fill="#8B4513" text-anchor="middle">SCENE IN THE GAME</text>
+</svg>

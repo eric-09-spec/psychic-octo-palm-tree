@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖南景点分布 - 潇湘胜览</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #F8F4E3;
+        }
+        
+        .interactive-map-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #9D2933;
+            font-size: 2.5rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        #hunan-map {
+            width: 100%;
+            height: 600px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+        
+        /* 自定义弹窗样式 - 与现有景点卡片样式保持一致 */
+        .custom-tooltip {
+            background: #F5F2E9; /* 象牙白卡片背景 */
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            overflow: hidden;
+            max-width: 650px;
+            animation: fadeIn 0.3s ease, slideIn 0.3s ease-out;
+        }
+        
+        .tooltip-content {
+            width: 100%;
+        }
+        
+        .tooltip-title {
+            background: #9D2933; /* 朱砂红强调色 */
+            color: white;
+            padding: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 3px solid #801b24;
+        }
+        
+        .tooltip-content-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 15px;
+        }
+        
+        .tooltip-image {
+            width: 100%;
+            max-height: 220px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .tooltip-image img:hover {
+            transform: scale(1.05);
+        }
+        
+        .tooltip-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .tooltip-description {
+            font-size: 1rem;
+            color: #333;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        .tooltip-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            margin-top: 5px;
+            padding: 8px;
+            background: rgba(157, 41, 51, 0.05);
+            border-radius: 6px;
+        }
+        
+        .price-label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .price-value {
+            color: #9D2933;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        
+        .book-button {
+            background: #9D2933;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .book-button:hover {
+            background: #801b24;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(157, 41, 51, 0.3);
+        }
+        
+        .book-button:active {
+            transform: translateY(0);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 768px) {
+            .tooltip-content-inner {
+                flex-direction: row;
+            }
+            
+            .tooltip-image {
+                width: 200px;
+                height: 150px;
+                flex-shrink: 0;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            #hunan-map {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="interactive-map-container">
+        <h2 class="section-title">湖南景点分布</h2>
+        <div id="hunan-map"></div>
+    </div>
+    
+    <script>
+        // 景点数据
+        const attractions = [
+            {
+                name: '桃花源景区',
+                coordinates: [111.477, 28.881],
+                description: '桃花源景区位于湖南省常德市桃源县西南15公里的水溪附近，距常德市34公里。前面有滔滔不绝的沅江，后面是绵延起伏的武陵群峰，境内古树参天，修竹婷婷，寿藤缠绕，花草芬芳，有石阶曲径、亭台碑坊装点，宛若仙境。',
+                image: 'https://img95.699pic.com/xsj/1h/0x/83.jpg!/fh/300',
+                price: '128元/人'
+            },
+            {
+                name: '凤凰古城',
+                coordinates: [109.597, 27.913],
+                description: '凤凰古城，位于湖南省湘西土家族苗族自治州的西南部，土地总面积约10平方千米。2010年底约5万人口，由苗族、汉族、土家族等28个民族组成，为典型的少数民族聚居区。',
+                image: 'https://img95.699pic.com/xsj/1v/5c/lg.jpg!/fh/300',
+                price: '148元/人'
+            },
+            {
+                name: '岳麓书院',
+                coordinates: [112.938, 28.183],
+                description: '岳麓书院是中国历史上赫赫闻名的四大书院之一，坐落于中国历史文化名城湖南长沙湘江西岸的岳麓山脚下，作为世界上最古老的学府之一，其古代传统的书院建筑至今被完整保存。',
+                image: 'https://img95.699pic.com/xsj/1d/xv/v1.jpg!/fh/300',
+                price: '60元/人'
+            },
+            {
+                name: '橘子洲',
+                coordinates: [112.958, 28.199],
+                description: '橘子洲位于长沙市区中湘江江心，是湘江中最大的名洲，由南至北，横贯江心，西望岳麓山，东临长沙城，四面环水，绵延数十里，狭处横约40米，宽处横约140米，形状是一个长岛，是国家重点风景名胜区。',
+                image: 'https://img95.699pic.com/xsj/1r/7c/yh.jpg!/fh/300',
+                price: '80元/人'
+            },
+            {
+                name: '岳阳楼',
+                coordinates: [113.088, 29.357],
+                description: '岳阳楼位于湖南省岳阳市古城西门城墙之上，下瞰洞庭，前望君山，自古有"洞庭天下水，岳阳天下楼"之美誉，与湖北武汉黄鹤楼、江西南昌滕王阁并称为"江南三大名楼"。',
+                image: 'https://img95.699pic.com/xsj/1c/6z/98.jpg!/fh/300',
+                price: '100元/人'
+            }
+        ];
+        
+        // 初始化地图
+        const mapChart = echarts.init(document.getElementById('hunan-map'));
+        
+        // 生成模拟的GeoJSON数据（简化版）
+        const generateHunanGeoJSON = () => {
+            return {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "properties": { "name": "湖南省" },
+                        "geometry": {
+                            "type": "Polygon",
+                            "coordinates": [[
+                                [110.0, 29.5], [111.5, 30.0], [113.0, 29.8], 
+                                [113.5, 28.5], [114.0, 27.5], [113.0, 26.5],
+                                [111.5, 26.0], [109.5, 26.5], [109.0, 27.5],
+                                [109.0, 28.5], [110.0, 29.5]
+                            ]]
+                        }
+                    }
+                ]
+            };
+        };
+        
+        // 注册地图
+        echarts.registerMap('hunan', generateHunanGeoJSON());
+        
+        // 准备散点数据
+        const scatterData = attractions.map(attraction => ({
+            name: attraction.name,
+            value: [...attraction.coordinates, attraction],
+            symbolSize: 15,
+            itemStyle: {
+                color: '#9D2933'
+            }
+        }));
+        
+        // 地图配置
+        const option = {
+            tooltip: {
+                trigger: 'item',
+                formatter: function(params) {
+                    if (params.dataType === 'edge') {
+                        return '';
+                    }
+                    
+                    if (params.seriesType === 'scatter') {
+                        const attraction = params.data.value[2];
+                        return `
+                            <div class="custom-tooltip">
+                                <div class="tooltip-content">
+                                    <div class="tooltip-title">${attraction.name}</div>
+                                    <div class="tooltip-content-inner">
+                                        <div class="tooltip-image">
+                                            <img src="${attraction.image}" alt="${attraction.name}">
+                                        </div>
+                                        <div class="tooltip-info">
+                                            <p class="tooltip-description">${attraction.description}</p>
+                                            <div class="tooltip-price">
+                                                <span class="price-label">门票：</span>
+                                                <span class="price-value">${attraction.price}</span>
+                                            </div>
+                                            <button class="book-button">预约购票</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    return params.name;
+                },
+                backgroundColor: 'transparent',
+                borderWidth: 0,
+                textStyle: {
+                    color: '#333'
+                }
+            },
+            series: [
+                {
+                    name: '湖南省',
+                    type: 'map',
+                    map: 'hunan',
+                    roam: true,
+                    zoom: 1.2,
+                    label: {
+                        show: false
+                    },
+                    emphasis: {
+                        label: {
+                            show: false
+                        },
+                        itemStyle: {
+                            areaColor: '#A5D6A7'
+                        }
+                    },
+                    itemStyle: {
+                        areaColor: '#E0F2F1',
+                        borderColor: '#2E7D32',
+                        borderWidth: 2
+                    }
+                },
+                {
+                    name: '景点',
+                    type: 'scatter',
+                    coordinateSystem: 'geo',
+                    data: scatterData,
+                    symbol: 'circle',
+                    symbolSize: 15,
+                    itemStyle: {
+                        color: '#9D2933',
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    emphasis: {
+                        itemStyle: {
+                            color: '#C62828',
+                            shadowBlur: 10,
+                            shadowColor: 'rgba(211, 47, 47, 0.5)'
+                        },
+                        symbolSize: 20
+                    }
+                }
+            ],
+            geo: {
+                map: 'hunan',
+                roam: true,
+                zoom: 1.2,
+                itemStyle: {
+                    areaColor: '#E0F2F1',
+                    borderColor: '#2E7D32',
+                    borderWidth: 2
+                }
+            }
+        };
+        
+        // 设置配置项
+        mapChart.setOption(option);
+        
+        // 处理预约按钮点击事件
+        mapChart.on('click', function(params) {
+            if (params.seriesType === 'scatter') {
+                const attraction = params.data.value[2];
+                // 在实际项目中，这里可以跳转到预约页面或打开预约弹窗
+                console.log(`用户点击了预约按钮：${attraction.name}`);
+                
+                // 创建一个更美观的提示
+                const notification = document.createElement('div');
+                notification.style.position = 'fixed';
+                notification.style.top = '50%';
+                notification.style.left = '50%';
+                notification.style.transform = 'translate(-50%, -50%)';
+                notification.style.background = '#9D2933';
+                notification.style.color = 'white';
+                notification.style.padding = '20px 30px';
+                notification.style.borderRadius = '8px';
+                notification.style.boxShadow = '0 4px 20px rgba(0,0,0,0.2)';
+                notification.style.zIndex = '9999';
+                notification.style.fontSize = '1.1rem';
+                notification.style.textAlign = 'center';
+                notification.innerHTML = `
+                    <div style="margin-bottom: 10px;">已选择预约：${attraction.name}</div>
+                    <div style="margin-bottom: 20px;">价格：${attraction.price}</div>
+                    <button id="confirmBooking" style="background: white; color: #9D2933; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">确认</button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                document.getElementById('confirmBooking').onclick = function() {
+                    document.body.removeChild(notification);
+                };
+                
+                // 3秒后自动关闭
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 3000);
+            }
+        });
+        
+        // 为ECharts的tooltip添加事件委托处理
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.className.includes('book-button')) {
+                // 阻止事件冒泡，避免触发ECharts的点击事件
+                e.stopPropagation();
+            }
+        });
+        
+        // 响应式处理
+        window.addEventListener('resize', function() {
+            mapChart.resize();
+        });
+    </script>
+</body>
+</html>

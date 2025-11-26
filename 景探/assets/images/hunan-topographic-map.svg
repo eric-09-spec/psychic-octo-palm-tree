@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="100%" height="100%" class="background"/>
+  
+  <!-- 样式定义 -->
+  <style>
+    /* 高清写实风格色彩方案 */
+    /* 等高线样式 - 根据海拔高度设置不同颜色 */
+    .contour-line-low { stroke: #43a047; stroke-width: 0.8; fill: none; opacity: 0.8; stroke-dasharray: 3,2; }
+    .contour-line-medium { stroke: #f57c00; stroke-width: 1; fill: none; opacity: 0.85; stroke-dasharray: 2,1; }
+    .contour-line-high { stroke: #bf360c; stroke-width: 1.2; fill: none; opacity: 0.9; }
+    .contour-label { font-family: 'Microsoft YaHei', sans-serif; font-size: 10px; fill: #5d4037; }
+    
+    /* 地势填充 - 写实色彩 */
+    .terrain-plain { fill: #d7ccc8; }
+    .terrain-hill { fill: #a1887f; }
+    .terrain-mountain-low { fill: #8d6e63; }
+    .terrain-mountain-medium { fill: #6d4c41; }
+    .terrain-mountain-high { fill: #5d4037; }
+    
+    /* 水系 - 写实蓝色系 */
+    .water { fill: #039be5; opacity: 0.85; }
+    .river { fill: none; stroke: #0277bd; stroke-width: 2.5; stroke-linecap: round; stroke-opacity: 0.9; }
+    .river-small { fill: none; stroke: #0277bd; stroke-width: 1.5; stroke-linecap: round; stroke-opacity: 0.8; }
+    
+    /* 行政边界 - 清晰边界线 */
+    .province-border { fill: none; stroke: #37474f; stroke-width: 2.5; stroke-linejoin: round; stroke-opacity: 0.9; }
+    
+    /* 景点标记 - 鲜明高亮 */
+    .scenic-spot-marker { fill: #e53935; stroke: #ffffff; stroke-width: 3; cursor: pointer; }
+    .scenic-spot-marker:hover { fill: #c62828; transform: scale(1.2); }
+    .spot-label { font-family: 'Microsoft YaHei', sans-serif; font-size: 16px; font-weight: bold; fill: #333333; pointer-events: none; }
+    
+    /* 山脉和地形标注 - 自然色调 */
+    .mountain-label { font-family: 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: bold; fill: #3e2723; pointer-events: none; }
+    .water-label { font-family: 'Microsoft YaHei', sans-serif; font-size: 14px; font-weight: bold; fill: #01579b; pointer-events: none; }
+    
+    /* 省名 - 醒目标识 */
+    .province-name { font-family: 'Microsoft YaHei', sans-serif; font-size: 36px; font-weight: bold; fill: #263238; text-anchor: middle; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+    
+    /* 背景 - 轻微纹理效果 */
+    .background { fill: #f5f5f5; }
+  </style>
+  
+  <!-- 湖南省轮廓 - 严格按照官方地形图比例 -->
+  <path class="province-border" d="M280,220 L320,180 L380,160 L440,170 L490,200 L530,230 L570,250 L610,260 L650,240 L680,210 L710,220 L740,250 L760,290 L780,330 L790,360 L770,390 L750,420 L720,450 L690,460 L650,440 L610,410 L580,380 L550,350 L530,370 L510,410 L480,440 L440,470 L400,480 L360,460 L320,430 L280,390 L250,350 L220,310 L210,280 L230,240 Z"/>
+  
+  <!-- 洞庭湖水域 -->
+  <path class="water" d="M680,270 L700,300 L720,330 L740,360 L730,390 L700,410 L670,400 L640,370 L630,340 L650,300 Z"/>
+  <text x="680" y="350" class="water-label" text-anchor="middle">洞庭湖</text>
+  
+  <!-- 主要水系 - 详细版 -->
+  <!-- 湘江 - 主干流及支流 -->
+  <path class="river" d="M400,320 C430,330 460,340 490,350 C530,360 570,370 C600,380 C630,390 660,400 690,420 C720,440 750,470 780,510"/>
+  <path class="river-small" d="M520,310 C540,320 570,330 600,340 C630,350 650,360 670,370 C690,380 710,390 730,400"/>
+  <path class="river-small" d="M480,400 C500,410 530,420 560,430 C590,440 620,450 650,460"/>
+  
+  <!-- 沅江 - 主干流及支流 -->
+  <path class="river" d="M300,340 C330,360 360,380 390,400 C420,420 450,440 C480,460 C510,480 530,500 550,530"/>
+  <path class="river-small" d="M330,310 C350,330 380,350 410,370 C440,390 470,410 500,430"/>
+  <path class="river-small" d="M280,380 C300,400 330,420 360,440 C390,460 420,480 450,500"/>
+  
+  <!-- 资江 - 主干流及支流 -->
+  <path class="river-small" d="M380,400 C400,410 430,430 460,450 C490,470 C520,490 550,510 580,540 C600,560 610,570 620,590"/>
+  <path class="river-small" d="M430,410 C450,420 480,430 510,440 C540,450 570,460 600,470"/>
+  
+  <!-- 澧水 - 主干流及支流 -->
+  <path class="river-small" d="M350,290 C370,300 390,310 420,330 C440,350 470,370 500,390 C520,410 540,430 560,460"/>
+  <path class="river-small" d="M380,270 C400,280 420,290 440,300 C460,310 480,320 500,330"/>
+  
+  <!-- 洞庭湖周边水系 -->
+  <path class="river-small" d="M670,400 C690,410 710,420 730,430 C750,440 770,450 780,460"/>
+  <path class="river-small" d="M630,410 C650,420 670,430 690,440"/>
+  
+  <!-- 地形填充 - 基于等高线的区域 -->
+  <!-- 北部平原 -->
+  <path class="terrain-plain" d="M680,460 L730,470 L760,490 L790,530 L770,560 L740,580 L700,590 L660,580 L620,560 L580,530 L550,500 L530,470 L550,460 L590,450 L630,450 Z"/>
+  
+  <!-- 西部山区 - 武陵山 -->
+  <path class="terrain-mountain-high" d="M280,220 L320,180 L380,160 L400,200 L390,240 L370,280 L350,310 L320,340 L300,370 L280,390 L250,350 L220,310 L210,280 L230,240 Z"/>
+  <text x="320" y="280" class="mountain-label" text-anchor="middle">武陵山</text>
+  
+  <!-- 南部山区 - 雪峰山 -->
+  <path class="terrain-mountain-medium" d="M440,470 L480,440 L510,410 L530,370 L550,350 L580,380 L610,410 L650,440 L670,450 L640,490 L600,530 L570,560 L540,590 L500,620 L460,600 L420,570 L390,530 L370,490 L360,460 L400,480 Z"/>
+  <text x="510" y="500" class="mountain-label" text-anchor="middle">雪峰山</text>
+  
+  <!-- 东部山区 - 罗霄山 -->
+  <path class="terrain-mountain-low" d="M690,460 L720,450 L750,420 L770,390 L790,360 L780,330 L760,290 L740,250 L710,220 L680,210 L650,240 L610,260 L590,260 L580,250 L620,240 L660,220 Z"/>
+  <text x="680" y="320" class="mountain-label" text-anchor="middle">罗霄山</text>
+  
+  <!-- 中部丘陵 -->
+  <path class="terrain-hill" d="M550,500 L580,530 L620,560 L660,580 L700,590 L740,580 L770,560 L790,530 L800,560 L780,590 L750,620 L710,640 L670,650 L630,640 L590,620 L550,590 L510,550 L500,530 Z"/>
+  
+  <!-- 南部山地 - 南岭 -->
+  <path class="terrain-mountain-medium" d="M500,620 L540,590 L590,620 L630,640 L670,650 L710,640 L750,620 L780,590 L800,560 L810,600 L790,630 L760,660 L720,680 L680,690 L640,680 L600,660 L560,630 Z"/>
+  
+  <!-- 衡山 -->
+  <path class="terrain-mountain-high" d="M620,560 C630,570 640,580 650,590 C660,580 670,570 680,560 C670,550 660,540 650,530 C640,540 630,550 Z"/>
+  <text x="650" y="570" class="mountain-label" text-anchor="middle">衡山</text>
+  
+  <!-- 等高线表示 - 增强版 -->
+  <!-- 武陵山脉等高线 - 多层级等高线 -->
+  <path class="contour-line-high" d="M300,200 L340,190 L370,200 L390,220 L380,250 L360,280 L340,300 L320,320 L300,340 L280,360 L260,340 L240,310 L230,280 L240,250 L260,220 Z"/>
+  <path class="contour-line-medium" d="M320,230 L350,220 L370,230 L380,260 L360,290 L340,310 L320,330 L300,350 L280,370 L260,350 L240,320 L230,290 L240,260 L260,240 L290,230 Z"/>
+  <path class="contour-line-low" d="M340,260 L360,250 L370,270 L350,300 L330,320 L310,340 L290,360 L270,340 L250,310 L240,280 L250,250 L270,260 L300,270 Z"/>
+  <path class="contour-line-high" d="M290,210 L330,200 L360,210 L380,230 L370,260 L350,290 L330,310 L310,330 L290,350 L270,330 L250,300 L240,270 L250,240 L270,220 Z" opacity="0.6"/>
+  <path class="contour-line-medium" d="M310,240 L340,230 L360,240 L370,270 L350,300 L330,320 L310,340 L290,360 L270,340 L250,310 L240,280 L250,250 L270,260 L300,270 Z" opacity="0.6"/>
+  
+  <!-- 张家界区域详细等高线 -->
+  <path class="contour-line-high" d="M340,220 C350,210 360,205 370,210 C380,215 390,220 390,230 C385,240 375,245 365,240 C355,235 345,230 340,220 Z"/>
+  <path class="contour-line-high" d="M330,230 C340,220 350,215 360,220 C370,225 380,230 380,240 C375,250 365,255 355,250 C345,245 335,240 330,230 Z" opacity="0.8"/>
+  <path class="contour-line-high" d="M320,240 C330,230 340,225 350,230 C360,235 370,240 370,250 C365,260 355,265 345,260 C335,255 325,250 320,240 Z" opacity="0.6"/>
+  
+  <!-- 雪峰山脉等高线 - 多层级等高线 -->
+  <path class="contour-line-medium" d="M460,490 L500,460 L530,430 L550,400 L570,400 L600,420 L630,440 L650,460 L630,490 L600,520 L570,550 L540,580 L500,610 L470,590 L440,570 L410,540 L390,510 L420,480 Z"/>
+  <path class="contour-line-medium" d="M480,510 L510,480 L540,450 L560,420 L580,420 L610,440 L630,460 L620,490 L590,520 L560,550 L530,580 L490,600 L460,580 L430,550 L410,520 L440,490 Z" opacity="0.7"/>
+  <path class="contour-line-low" d="M500,530 L530,500 L550,470 L570,450 L590,450 L620,470 L610,500 L580,530 L550,560 L520,580 L480,590 L450,570 L420,540 L430,510 L460,490 Z" opacity="0.6"/>
+  
+  <!-- 罗霄山脉等高线 - 多层级等高线 -->
+  <path class="contour-line-low" d="M700,240 L720,260 L740,290 L750,320 L740,350 L720,380 L700,400 L680,410 L660,400 L640,380 L630,350 L640,320 L660,290 L680,260 Z"/>
+  <path class="contour-line-low" d="M710,270 L730,290 L740,320 L730,350 L710,380 L690,400 L670,390 L650,370 L640,340 L650,310 L670,280 L690,270 Z" opacity="0.7"/>
+  <path class="contour-line-low" d="M720,300 L730,320 L720,350 L700,370 L680,380 L660,370 L650,350 L660,320 L680,300 L700,300 Z" opacity="0.6"/>
+  
+  <!-- 衡山区域详细等高线 -->
+  <path class="contour-line-high" d="M640,580 C645,570 655,565 660,570 C665,575 670,580 670,585 C665,595 655,600 650,595 C645,590 640,585 Z"/>
+  <path class="contour-line-medium" d="M630,590 C635,580 645,575 650,580 C655,585 665,590 665,595 C660,605 650,610 645,605 C640,600 635,595 Z" opacity="0.8"/>
+  <path class="contour-line-medium" d="M620,600 C625,590 635,585 640,590 C645,595 655,600 655,605 C650,615 640,620 635,615 C630,610 625,605 Z" opacity="0.6"/>
+  <path class="contour-line-low" d="M610,610 C615,600 625,595 630,600 C635,605 645,610 645,615 C640,625 630,630 625,625 C620,620 615,615 Z" opacity="0.5"/>
+  
+  <!-- 南岭山脉等高线 -->
+  <path class="contour-line-medium" d="M520,580 L550,590 L580,600 L610,600 L640,590 L670,580 L700,580 L730,590 L760,610 L750,630 L720,650 L690,660 L660,660 L630,650 L600,630 L570,600 L540,580 Z" opacity="0.7"/>
+  <path class="contour-line-low" d="M540,600 L570,610 L600,620 L630,620 L660,610 L690,600 L720,600 L750,610 L740,630 L710,650 L680,660 L650,660 L620,650 L590,630 L560,610 Z" opacity="0.6"/>
+  
+  <!-- 省名 -->
+  <text x="512" y="512" class="province-name">湖南省</text>
+  
+  <!-- 景点标记 - 严格按照地理位置，增强视觉效果 -->
+  <style>
+    /* 优化后的景点标签样式 */
+    .spot-label-optimized {
+      font-family: 'Microsoft YaHei', sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      fill: #ffffff;
+      stroke: #333333;
+      stroke-width: 0.8;
+      text-anchor: middle;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+      dominant-baseline: middle;
+    }
+    .spot-label-bg {
+      fill: rgba(51, 51, 51, 0.8);
+      rx: 5px;
+      ry: 5px;
+      pointer-events: none;
+    }
+  </style>
+  
+  <!-- 橘子洲 - 长沙 -->
+  <g class="scenic-spot" id="spot-juzizhou">
+    <circle cx="670" cy="430" r="16" fill="#f44336" stroke="#ffffff" stroke-width="4" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.25))"/>
+    <circle cx="670" cy="430" r="5" fill="#ffffff"/>
+    <!-- 标签背景和文字，优化位置避免重叠 -->
+    <rect x="690" y="422" width="60" height="20" class="spot-label-bg"/>
+    <text x="720" y="432" class="spot-label-optimized">橘子洲</text>
+  </g>
+  <!-- 岳阳楼 - 岳阳 -->
+  <g class="scenic-spot" id="spot-yueyanglou">
+    <circle cx="760" cy="350" r="16" fill="#f44336" stroke="#ffffff" stroke-width="4" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.25))"/>
+    <circle cx="760" cy="350" r="5" fill="#ffffff"/>
+    <!-- 标签背景和文字，优化位置避免重叠 -->
+    <rect x="780" y="342" width="60" height="20" class="spot-label-bg"/>
+    <text x="810" y="352" class="spot-label-optimized">岳阳楼</text>
+  </g>
+  <!-- 张家界 - 张家界市 -->
+  <g class="scenic-spot" id="spot-zhangjiajie">
+    <circle cx="350" cy="230" r="16" fill="#f44336" stroke="#ffffff" stroke-width="4" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.25))"/>
+    <circle cx="350" cy="230" r="5" fill="#ffffff"/>
+    <!-- 标签背景和文字，优化位置避免重叠 -->
+    <rect x="370" y="222" width="60" height="20" class="spot-label-bg"/>
+    <text x="400" y="232" class="spot-label-optimized">张家界</text>
+  </g>
+  <!-- 衡山 - 衡阳市 -->
+  <g class="scenic-spot" id="spot-hengshan">
+    <circle cx="650" cy="580" r="16" fill="#f44336" stroke="#ffffff" stroke-width="4" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.25))"/>
+    <circle cx="650" cy="580" r="5" fill="#ffffff"/>
+    <!-- 标签背景和文字，优化位置避免重叠 -->
+    <rect x="670" y="572" width="60" height="20" class="spot-label-bg"/>
+    <text x="700" y="582" class="spot-label-optimized">衡山</text>
+  </g>
+  <!-- 凤凰古城 - 湘西州 -->
+  <g class="scenic-spot" id="spot-fenghuang">
+    <circle cx="290" cy="310" r="16" fill="#f44336" stroke="#ffffff" stroke-width="4" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.25))"/>
+    <circle cx="290" cy="310" r="5" fill="#ffffff"/>
+    <!-- 标签背景和文字，优化位置避免重叠 -->
+    <rect x="310" y="302" width="80" height="20" class="spot-label-bg"/>
+    <text x="350" y="312" class="spot-label-optimized">凤凰古城</text>
+  </g>
+  
+  <!-- 交互脚本 -->
+  <script type="text/javascript"><![CDATA[
+    // 获取所有景点元素
+    const scenicSpots = document.querySelectorAll('.scenic-spot');
+    
+    // 为每个景点添加点击事件
+    scenicSpots.forEach(spot => {
+      spot.addEventListener('click', function() {
+        // 获取景点名称
+        const spotName = this.querySelector('.spot-label').textContent;
+        alert('您点击了: ' + spotName);
+      });
+    });
+  ]]></script>
+</svg>

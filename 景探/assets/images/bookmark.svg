@@ -1,0 +1,38 @@
+<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="300" height="300" fill="#f0f5f9" rx="10" ry="10"/>
+  
+  <!-- 书签主体 -->
+  <g transform="translate(100, 80)">
+    <!-- 书签底座 -->
+    <rect x="-25" y="0" width="50" height="120" fill="#d4a373" rx="5" ry="5"/>
+    <!-- 书签顶部 -->
+    <polygon points="-35,0 35,0 0,-30" fill="#d4a373"/>
+    <!-- 挂绳 -->
+    <circle cx="0" cy="-40" r="10" fill="#e76f51"/>
+    
+    <!-- 橘子洲图案 -->
+    <g transform="translate(0, 30) scale(0.4)">
+      <!-- 橘子洲地形 -->
+      <path d="M-50,20 Q0,-20 50,20 L50,40 Q0,0 -50,40 Z" fill="#52b788"/>
+      <!-- 毛泽东雕像简化版 -->
+      <rect x="-15" y="-30" width="30" height="40" fill="#8d99ae"/>
+      <circle cx="0" cy="-50" r="15" fill="#e9c46a"/>
+    </g>
+    
+    <!-- 文字：沁园春·长沙 -->
+    <text x="0" y="150" font-family="SimSun" font-size="14" text-anchor="middle" fill="#1d3557">沁园春·长沙</text>
+  </g>
+  
+  <!-- 装饰元素 -->
+  <circle cx="50" cy="50" r="25" fill="#fefae0"/>
+  <circle cx="50" cy="50" r="20" fill="#fde68a"/>
+  <circle cx="50" cy="50" r="15" fill="#f59e0b"/>
+  
+  <circle cx="250" cy="250" r="25" fill="#fefae0"/>
+  <circle cx="250" cy="250" r="20" fill="#fde68a"/>
+  <circle cx="250" cy="250" r="15" fill="#f59e0b"/>
+  
+  <!-- 标题 -->
+  <text x="150" y="40" font-family="Microsoft YaHei" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="bold">橘子洲纪念书签套装</text>
+</svg>

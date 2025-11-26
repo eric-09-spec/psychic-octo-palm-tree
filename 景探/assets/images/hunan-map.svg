@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="800" viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  
+  <!-- 地图容器 -->
+  <g id="map-container">
+    <!-- 样式定义 -->
+    <style>
+      .province-shape { 
+        fill: #e8f5e9; 
+        stroke: #2e7d32; 
+        stroke-width: 2; 
+        stroke-linejoin: round;
+      }
+      .water { 
+        fill: #e3f2fd; 
+        stroke: #1565c0; 
+        stroke-width: 1.5; 
+      }
+      .river { 
+        fill: none; 
+        stroke: #2196f3; 
+        stroke-width: 2; 
+        stroke-linecap: round;
+      }
+      .city-label { 
+        font-family: 'Microsoft YaHei', sans-serif; 
+        font-size: 14px; 
+        fill: #333333; 
+        font-weight: 500;
+        pointer-events: none; 
+      }
+      .province-name { 
+        font-family: 'Microsoft YaHei', sans-serif; 
+        font-size: 36px; 
+        font-weight: bold; 
+        fill: #2e7d32; 
+        text-anchor: middle; 
+        pointer-events: none; 
+      }
+      .scenic-spot { 
+        cursor: pointer; 
+      }
+      .scenic-spot:hover .scenic-spot-marker {
+        fill: #d32f2f;
+        transform: scale(1.2);
+      }
+      .scenic-spot-marker { 
+        fill: #f44336; 
+        stroke: #ffffff; 
+        stroke-width: 3; 
+        transition: all 0.2s ease;
+      }
+      .spot-label { 
+        font-family: 'Microsoft YaHei', sans-serif; 
+        font-size: 16px; 
+        font-weight: bold; 
+        fill: #333333; 
+        pointer-events: none; 
+      }
+    </style>
+    
+    <!-- 湖南省轮廓 -->
+    <path class="province-shape" d="M250,180 L300,150 L400,140 L450,160 L490,190 L520,210 L550,230 L580,240 L620,220 L660,180 L700,190 L730,220 L750,260 L780,300 L790,330 L760,360 L740,390 L730,420 L700,440 L670,430 L640,410 L610,380 L590,360 L570,340 L550,360 L540,400 L520,420 L490,440 L460,460 L420,450 L380,430 L340,400 L320,370 L290,340 L260,310 L230,280 L220,250 L240,200 Z"/>
+    
+    <!-- 洞庭湖水域 -->
+    <path class="water" d="M670,210 L690,240 L710,270 L730,290 L720,310 L690,320 L660,310 L640,290 L630,270 L650,230 Z"/>
+    
+    <!-- 主要河流 -->
+    <path class="river" d="M320,270 C380,290 440,300 480,290 C520,280 560,300 590,320 C630,340 670,360 700,370 C730,390 760,410 780,420"/>
+    <path class="river" d="M470,360 C510,380 550,400 580,420 C620,440 660,460 690,480"/>
+    <path class="river" d="M290,310 C340,340 390,360 430,380 C470,400 510,420 540,440"/>
+    
+    <!-- 省名 -->
+    <text x="500" y="400" class="province-name">湖南省</text>
+    
+    <!-- 主要城市标签 -->
+    <text x="350" y="220" class="city-label">张家界</text>
+    <text x="290" y="280" class="city-label">吉首</text>
+    <text x="380" y="390" class="city-label">怀化</text>
+    <text x="480" y="340" class="city-label">常德</text>
+    <text x="560" y="400" class="city-label">益阳</text>
+    <text x="660" y="370" class="city-label">长沙</text>
+    <text x="710" y="460" class="city-label">株洲</text>
+    <text x="800" y="250" class="city-label">岳阳</text>
+    <text x="580" y="480" class="city-label">娄底</text>
+    <text x="530" y="520" class="city-label">邵阳</text>
+    <text x="650" y="530" class="city-label">衡阳</text>
+    <text x="780" y="610" class="city-label">郴州</text>
+    <text x="650" y="650" class="city-label">永州</text>
+    
+    <!-- 景点标识 -->
+    <!-- 岳阳楼 - 岳阳 -->
+    <g class="scenic-spot" id="spot-yueyanglou">
+      <circle cx="800" cy="240" r="12" class="scenic-spot-marker"/>
+      <text x="825" y="244" class="spot-label">岳阳楼</text>
+
+    
+    <!-- 橘子洲 - 长沙 -->
+    <g class="scenic-spot" id="spot-juzizhou">
+      <circle cx="670" cy="360" r="12" class="scenic-spot-marker"/>
+      <text x="695" y="364" class="spot-label">橘子洲</text>
+    </g>
+    
+    <!-- 岳麓书院 - 长沙 -->
+    <g class="scenic-spot" id="spot-yuelushuyuan">
+      <circle cx="650" cy="380" r="12" class="scenic-spot-marker"/>
+      <text x="675" y="384" class="spot-label">岳麓书院</text>
+    </g>
+    
+    <!-- 凤凰古城 - 湘西 -->
+    <g class="scenic-spot" id="spot-fenghuang">
+      <circle cx="260" cy="270" r="12" class="scenic-spot-marker"/>
+      <text x="285" y="274" class="spot-label">凤凰古城</text>
+    </g>
+    
+    <!-- 桃花源景区 - 常德 -->
+    <g class="scenic-spot" id="spot-taohuayuan">
+      <circle cx="490" cy="330" r="12" class="scenic-spot-marker"/>
+      <text x="515" y="334" class="spot-label">桃花源</text>
+    </g>
+    
+    <!-- 交互脚本 -->
+    <script type="text/javascript"><![CDATA[
+      // 获取所有景点元素
+      const scenicSpots = document.querySelectorAll('.scenic-spot');
+      
+      // 为每个景点添加点击事件
+      scenicSpots.forEach(spot => {
+        spot.addEventListener('click', function() {
+          // 获取景点名称
+          const spotName = this.querySelector('.spot-label').textContent;
+          alert('您点击了: ' + spotName);
+        });
+      });
+    ]]></script>
+  </g>
+</svg>

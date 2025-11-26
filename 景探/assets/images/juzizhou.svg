@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <!-- 背景天空 -->
+  <rect width="600" height="400" fill="#e6f2ff"/>
+  
+  <!-- 江水 -->
+  <rect x="0" y="250" width="600" height="150" fill="#8ecae6"/>
+  
+  <!-- 橘子洲 -->
+  <path d="M50,250 Q150,180 300,230 T550,250 L550,400 L50,400 Z" fill="#4361ee"/>
+  
+  <!-- 树木 -->
+  <g>
+    <path d="M100,230 C100,230 120,180 140,230 C160,180 180,230 180,230" stroke="#166534" stroke-width="3" fill="none"/>
+    <path d="M200,230 C200,230 220,190 240,230 C260,190 280,230 280,230" stroke="#166534" stroke-width="3" fill="none"/>
+    <path d="M300,220 C300,220 320,180 340,220 C360,180 380,220 380,220" stroke="#166534" stroke-width="3" fill="none"/>
+    <path d="M400,230 C400,230 420,190 440,230 C460,190 480,230 480,230" stroke="#166534" stroke-width="3" fill="none"/>
+    <path d="M500,240 C500,240 520,200 540,240 C560,200 580,240 580,240" stroke="#166534" stroke-width="3" fill="none"/>
+  </g>
+  
+  <!-- 毛泽东青年艺术雕塑 -->
+  <rect x="280" y="150" width="40" height="100" fill="#d4a373" rx="5"/>
+  
+  <!-- 标题文字 -->
+  <text x="300" y="350" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#000000">橘子洲</text>
+</svg>
